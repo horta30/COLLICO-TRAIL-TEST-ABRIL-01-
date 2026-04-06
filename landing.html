@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Parque Collico · Valdivia</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+    :root {
+      --verde-oscuro: #081C15;
+      --verde-medio: #1B4332;
+      --verde-suave: #2D6A4F;
+      --verde-accent: #52B788;
+      --verde-claro: #95D5B2;
+      --blanco: #F8FAF9;
+      --gris: rgba(255,255,255,0.55);
+      --cascada: #EF233C;
+      --vietnam: #FB8500;
+      --kunstmann: #4CC9F0;
+      --puma: #40916C;
+      --collico1: #74C69D;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family:'Inter', sans-serif;
+      background: var(--verde-oscuro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 24px 60px;
+      position: relative;
+      background:
+        linear-gradient(to bottom, rgba(8,28,21,0.3) 0%, rgba(8,28,21,0.95) 75%, #081C15 100%),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400&q=80') center/cover no-repeat;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 28px;
+      left: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--verde-accent);
+      background: rgba(82,183,136,0.12);
+      border: 1px solid rgba(82,183,136,0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-logo {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    .hero-content { max-width: 480px; }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--verde-accent);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 10vw, 72px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: var(--blanco);
+      margin-bottom: 20px;
+    }
+
+    .hero-title span { color: var(--verde-accent); }
+
+    .hero-desc {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--gris);
+      margin-bottom: 36px;
+      max-width: 380px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--verde-accent);
+      color: var(--verde-oscuro);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 16px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--verde-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(82,183,136,0.35);
+    }
+
+    .hero-cta svg { width: 18px; height: 18px; }
+
+    .hero-scroll {
+      display: block;
+      text-align: left;
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat {
+      padding: 28px 20px;
+      background: var(--verde-oscuro);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--blanco);
+      letter-spacing: -1px;
+      display: block;
+    }
+
+    .stat-unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--verde-accent);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--gris);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SENDEROS SECTION ── */
+    .section {
+      padding: 60px 24px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--verde-accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 32px;
+      letter-spacing: -0.5px;
+    }
+
+    .senderos-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .sendero-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      border-left-width: 3px;
+      transition: all 0.2s;
+    }
+
+    .sendero-card:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateX(4px);
+    }
+
+    .sendero-emoji { font-size: 22px; flex-shrink: 0; }
+
+    .sendero-info { flex: 1; }
+
+    .sendero-nombre {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blanco);
+      margin-bottom: 3px;
+    }
+
+    .sendero-meta {
+      font-size: 12px;
+      color: var(--gris);
+      display: flex;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .badge-facil { background: rgba(82,183,136,0.15); color: #52B788; }
+    .badge-medio { background: rgba(251,133,0,0.15); color: #FB8500; }
+    .badge-dificil { background: rgba(239,35,60,0.15); color: #EF233C; }
+
+    /* ── ACTIVIDADES ── */
+    .actividades-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .actividad-card {
+      padding: 20px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .actividad-card.proximamente {
+      opacity: 0.4;
+      position: relative;
+    }
+
+    .actividad-card.proximamente::after {
+      content: 'Próximamente';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gris);
+      background: rgba(255,255,255,0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .actividad-icon { font-size: 28px; margin-bottom: 8px; }
+
+    .actividad-nombre {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blanco);
+    }
+
+    /* ── TECH SECTION ── */
+    .tech-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .tech-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .tech-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(82,183,136,0.1);
+      border: 1px solid rgba(82,183,136,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .tech-texto h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blanco);
+      margin-bottom: 4px;
+    }
+
+    .tech-texto p {
+      font-size: 13px;
+      color: var(--gris);
+      line-height: 1.5;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      margin: 0 24px;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      padding: 60px 24px;
+      text-align: center;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .cta-final h2 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .cta-final p {
+      font-size: 15px;
+      color: var(--gris);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .cta-btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--verde-accent);
+      color: var(--verde-oscuro);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 18px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: all 0.2s;
+    }
+
+    .cta-btn-primary:hover {
+      background: var(--verde-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(82,183,136,0.35);
+    }
+
+    .cta-btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      color: var(--gris);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 14px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.2s;
+    }
+
+    .cta-btn-secondary:hover {
+      color: var(--blanco);
+      border-color: rgba(255,255,255,0.25);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    @media (max-width: 380px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-value { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🌿 Bosque Nativo · Valdivia</div>
+  <div class="hero-logo">ARAUCO · Bosque Abierto</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Parque Collico</p>
+    <h1 class="hero-title">El bosque<br/>te <span>espera.</span></h1>
+    <p class="hero-desc">
+      15.4 km de senderos en bosque nativo a pasos de Valdivia.
+      GPS en vivo, notificaciones en terreno y sin necesidad de app.
+    </p>
+    <a href="registro.html" class="hero-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+      Entrar al Parque
+    </a>
+    <span class="hero-scroll">↓ Conoce los senderos</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-value">15.4<span class="stat-unit">km</span></span>
+    <div class="stat-label">Red de senderos</div>
+  </div>
+  <div class="stat">
+    <span class="stat-value">5</span>
+    <div class="stat-label">Senderos</div>
+  </div>
+  <div class="stat">
+    <span class="stat-value">2</span>
+    <div class="stat-label">Actividades</div>
+  </div>
+  <div class="stat">
+    <span class="stat-value">280<span class="stat-unit">m</span></span>
+    <div class="stat-label">Desnivel máx.</div>
+  </div>
+</div>
+
+<!-- SENDEROS -->
+<section class="section">
+  <p class="section-label">Red de senderos</p>
+  <h2 class="section-title">5 rutas en bosque nativo</h2>
+
+  <div class="senderos-list">
+
+    <div class="sendero-card" style="border-left-color:#EF233C;">
+      <span class="sendero-emoji">💧</span>
+      <div class="sendero-info">
+        <div class="sendero-nombre">La Cascada</div>
+        <div class="sendero-meta">
+          <span>0.45 km</span>
+          <span class="badge badge-facil">Fácil</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sendero-card" style="border-left-color:#FB8500;">
+      <span class="sendero-emoji">🏃</span>
+      <div class="sendero-info">
+        <div class="sendero-nombre">Vietnam</div>
+        <div class="sendero-meta">
+          <span>0.78 km</span>
+          <span class="badge badge-medio">Medio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sendero-card" style="border-left-color:#4CC9F0;">
+      <span class="sendero-emoji">🔭</span>
+      <div class="sendero-info">
+        <div class="sendero-nombre">Mirador Kunstmann</div>
+        <div class="sendero-meta">
+          <span>0.93 km</span>
+          <span class="badge badge-medio">Medio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sendero-card" style="border-left-color:#74C69D;">
+      <span class="sendero-emoji">🌿</span>
+      <div class="sendero-info">
+        <div class="sendero-nombre">Collico 1</div>
+        <div class="sendero-meta">
+          <span>6.28 km</span>
+          <span class="badge badge-dificil">Difícil</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sendero-card" style="border-left-color:#40916C;">
+      <span class="sendero-emoji">🐆</span>
+      <div class="sendero-info">
+        <div class="sendero-nombre">Mirador del Puma</div>
+        <div class="sendero-meta">
+          <span>6.97 km</span>
+          <span class="badge badge-dificil">Difícil</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTIVIDADES -->
+<section class="section">
+  <p class="section-label">Actividades</p>
+  <h2 class="section-title">Elige tu forma de moverse</h2>
+
+  <div class="actividades-grid">
+    <div class="actividad-card">
+      <div class="actividad-icon">🥾</div>
+      <div class="actividad-nombre">Trekking</div>
+    </div>
+    <div class="actividad-card">
+      <div class="actividad-icon">🏃</div>
+      <div class="actividad-nombre">Trail Running</div>
+    </div>
+    <div class="actividad-card proximamente">
+      <div class="actividad-icon">🚵</div>
+      <div class="actividad-nombre">MTB</div>
+    </div>
+    <div class="actividad-card proximamente">
+      <div class="actividad-icon">🚶</div>
+      <div class="actividad-nombre">Paseo Familiar</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH -->
+<section class="section">
+  <p class="section-label">Tecnología en terreno</p>
+  <h2 class="section-title">El parque en tu bolsillo</h2>
+
+  <div class="tech-list">
+    <div class="tech-item">
+      <div class="tech-icon">📍</div>
+      <div class="tech-texto">
+        <h4>GPS en tiempo real</h4>
+        <p>Tu posición exacta sobre los senderos. Sin app, desde cualquier teléfono con GPS activado.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🔔</div>
+      <div class="tech-texto">
+        <h4>Notificaciones de proximidad</h4>
+        <p>Alertas automáticas al inicio y fin de cada sendero. El parque te avisa dónde estás.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🗺️</div>
+      <div class="tech-texto">
+        <h4>Mapa interactivo</h4>
+        <p>Todos los senderos en un mapa vectorial de alta resolución. Funciona sin conexión a internet.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🚵</div>
+      <div class="tech-texto">
+        <h4>Capas por actividad</h4>
+        <p>Filtra los senderos según tu actividad. MTB disponible próximamente con nuevos trazados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="divider"></div>
+<div class="cta-final">
+  <h2>¿Listo para<br/>entrar al bosque?</h2>
+  <p>Registra tu visita, activa el GPS y comienza a explorar. 15.4 km de bosque nativo te esperan.</p>
+  <a href="registro.html" class="cta-btn-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+    Entrar al Parque
+  </a>
+  <a href="mapa.html" class="cta-btn-secondary">
+    Solo ver el mapa
+  </a>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Parque Collico · Valdivia · ARAUCO Bosque Abierto<br/>
+  Desarrollado por Gravitas Solutions
+</div>
+
+</body>
+</html>
