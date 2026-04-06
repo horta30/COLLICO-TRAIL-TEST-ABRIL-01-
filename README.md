@@ -39,7 +39,7 @@ El registro activa el GPS automáticamente al completarse. El visitante entra al
 
 ## Senderos — Piloto
 
-Trazados procesados desde KMZ depurado por **Alex Padilla (Valdivia Trail)**. Perfiles altimétricos validados manualmente.
+Trazados procesados desde KMZ depurado por Valdivia Trail. Perfiles altimétricos validados manualmente.
 
 | Sendero | Distancia | D+ | D+/km | Dificultad |
 |---|---|---|---|---|
@@ -95,7 +95,7 @@ Esta métrica permite comparar senderos de distancias muy distintas en igualdad 
 
 - [ ] KMZ MTB depurado → activar capa Mountain Bike
 - [ ] Validación de geofences en terreno (radio 80m es valor inicial)
-- [ ] Validación de descripciones de senderos con Alex Padilla
+- [ ] Validación de descripciones de senderos con equipo en terreno
 - [ ] Video para landing page
 - [ ] Tile de mapa personalizado para el parque
 
@@ -172,7 +172,7 @@ git push origin main
 ## Notas del piloto
 
 1. Los radios de geofencing (80m) son valores iniciales. Requieren validación en terreno con GPS.
-2. Las descripciones de senderos son textos preliminares pendientes de revisión por Alex Padilla.
+2. Las descripciones de senderos son textos preliminares pendientes de revisión en terreno.
 3. Los datos de elevación fueron obtenidos desde perfiles altimétricos externos — el KMZ original tiene altitud = 0 en todos los puntos.
 4. La capa MTB está estructurada en el código. Solo requiere el KMZ depurado para activarse.
 
@@ -182,8 +182,8 @@ git push origin main
 
 | Rol | |
 |---|---|
-| Cliente | Juan Anzieta — ARAUCO |
+| Cliente | ARAUCO |
 | Programa | ARAUCO Bosque Abierto |
-| Datos KMZ | Alex Padilla — Valdivia Trail |
+| Datos KMZ | Valdivia Trail |
 | Desarrollo | Gravitas Solutions |
 | Versión | COLLICO 01 — Piloto · Abril 2026 |
